@@ -1,0 +1,740 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Saurabh Dharne | Cybersecurity Portfolio</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter & Fira Code for a modern tech feel -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght=400;500;700&family=Inter:wght=300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Lucide Icons for supporting system icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    
+    <!-- Tailwind Custom Configuration -->
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        mono: ['Fira Code', 'monospace'],
+                    },
+                    colors: {
+                        cyber: {
+                            bg: '#070a13',
+                            card: '#0f1424',
+                            primary: '#10b981', /* emerald-500 */
+                            primaryGlow: 'rgba(16, 185, 129, 0.15)',
+                            secondary: '#06b6d4', /* cyan-500 */
+                            accent: '#22c55e', /* green-500 */
+                            border: '#1e293b'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #070a13;
+            color: #e2e8f0;
+            overflow-x: hidden;
+        }
+        /* Custom scrollbar matching the corporate emerald theme */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #070a13;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #1e293b;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #10b981;
+        }
+        .cyber-grid {
+            background-image: linear-gradient(rgba(16, 185, 129, 0.03) 1px, transparent 1px),
+                              linear-gradient(90deg, rgba(16, 185, 129, 0.03) 1px, transparent 1px);
+            background-size: 50px 50px;
+        }
+    </style>
+</head>
+<body class="cyber-grid antialiased">
+
+    <!-- NAVIGATION BAR -->
+    <header class="fixed top-0 left-0 w-full z-50 bg-[#070a13]/85 backdrop-blur-md border-b border-cyber-border transition-all duration-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+            <!-- Brand / Logo -->
+            <a href="#hero" class="flex items-center space-x-3 group">
+                <div class="w-10 h-10 rounded-lg bg-emerald-500/20 border border-emerald-500/50 flex items-center justify-center text-emerald-300 group-hover:border-emerald-400 transition-colors">
+                    <!-- Inline Robust Shield SVG with Higher Brightness -->
+                    <svg class="w-5 h-5 text-emerald-300" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"></path>
+                    </svg>
+                </div>
+                <div>
+                    <span class="font-mono font-bold tracking-wider text-white text-lg block group-hover:text-emerald-400 transition-colors">Saurabh Dharne</span>
+                    <span class="text-[10px] text-emerald-400 font-mono tracking-widest block -mt-1 uppercase">[Secure Node]</span>
+                </div>
+            </a>
+
+            <!-- Desktop Navigation -->
+            <nav class="hidden md:flex items-center space-x-8">
+                <a href="#about" class="text-sm font-medium text-slate-300 hover:text-emerald-400 transition-colors font-mono">&lt;about&gt;</a>
+                <a href="#skills" class="text-sm font-medium text-slate-300 hover:text-emerald-400 transition-colors font-mono">&lt;skills&gt;</a>
+                <a href="#projects" class="text-sm font-medium text-slate-300 hover:text-emerald-400 transition-colors font-mono">&lt;projects&gt;</a>
+                <a href="#education-achievements" class="text-sm font-medium text-slate-300 hover:text-emerald-400 transition-colors font-mono">&lt;education_achievements&gt;</a>
+                <a href="#contact" class="text-sm font-medium text-slate-300 hover:text-emerald-400 transition-colors font-mono">&lt;contact&gt;</a>
+            </nav>
+
+            <!-- Resume Download Action -->
+            <div class="flex items-center space-x-4">
+                <!-- Social Gateway Icons in Navigation Header (Brighter Background and Contrast) -->
+                <a href="https://www.linkedin.com/in/saurabh-dharne-b44b97324" target="_blank" class="hidden lg:inline-flex items-center justify-center w-10 h-10 rounded-lg bg-emerald-500/20 border border-emerald-500/40 text-emerald-300 hover:bg-emerald-500 hover:text-black transition-all duration-300" title="LinkedIn Profile">
+                    <!-- Inline LinkedIn SVG -->
+                    <svg class="w-5 h-5 fill-currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/>
+                    </svg>
+                </a>
+                <a href="https://github.com/sourabh4518" target="_blank" class="hidden lg:inline-flex items-center justify-center w-10 h-10 rounded-lg bg-emerald-500/20 border border-emerald-500/40 text-emerald-300 hover:bg-emerald-500 hover:text-black transition-all duration-300" title="GitHub Repositories">
+                    <!-- Inline GitHub SVG -->
+                    <svg class="w-5 h-5 fill-currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                        <path fill-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z" clip-rule="evenodd"/>
+                    </svg>
+                </a>
+                
+                <a href="./resume.pdf" download class="hidden sm:inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 hover:bg-emerald-500 hover:text-black transition-all duration-300 font-mono text-sm shadow-[0_0_15px_rgba(16,185,129,0.1)]">
+                    <i data-lucide="download" class="w-4 h-4"></i> Resume.pdf
+                </a>
+                
+                <!-- Mobile Menu Button -->
+                <button id="mobile-menu-btn" class="md:hidden text-slate-300 hover:text-emerald-400 focus:outline-none" aria-label="Toggle Menu">
+                    <i data-lucide="menu" id="menu-icon" class="w-6 h-6"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="hidden md:hidden bg-[#070a13]/98 border-b border-cyber-border px-4 pt-2 pb-6 space-y-3 transition-all">
+            <a href="#about" class="block py-2 text-base font-mono text-slate-300 hover:text-emerald-400 transition-colors">&gt; About</a>
+            <a href="#skills" class="block py-2 text-base font-mono text-slate-300 hover:text-emerald-400 transition-colors">&gt; Skills Matrix</a>
+            <a href="#projects" class="block py-2 text-base font-mono text-slate-300 hover:text-emerald-400 transition-colors">&gt; Projects</a>
+            <a href="#education-achievements" class="block py-2 text-base font-mono text-slate-300 hover:text-emerald-400 transition-colors">&gt; Education & Achievements</a>
+            <a href="#contact" class="block py-2 text-base font-mono text-slate-300 hover:text-emerald-400 transition-colors">&gt; Contact Hub</a>
+            <div class="pt-4 border-t border-cyber-border">
+                <a href="./resume.pdf" download class="w-full flex justify-center items-center gap-2 px-4 py-3 rounded-lg bg-emerald-500 text-black font-semibold transition-all">
+                    <i data-lucide="download" class="w-4 h-4"></i> Download Resume PDF
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- HERO SECTION -->
+    <section id="hero" class="relative min-h-screen flex items-center justify-center pt-24 overflow-hidden">
+        <!-- Radial atmosphere glow -->
+        <div class="absolute inset-0 bg-gradient-to-t from-cyber-bg via-transparent to-cyber-bg z-10 pointer-events-none"></div>
+        <div class="absolute top-1/4 left-1/4 w-96 h-96 bg-emerald-500/5 rounded-full blur-[120px] pointer-events-none"></div>
+        <div class="absolute bottom-1/4 right-1/4 w-96 h-96 bg-cyan-500/5 rounded-full blur-[120px] pointer-events-none"></div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-20 w-full py-12">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                
+                <!-- Left Content Column -->
+                <div class="lg:col-span-7 space-y-6 text-center lg:text-left">
+                    <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 font-mono text-xs tracking-wider">
+                        <span class="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span>
+                        Active Cybersecurity Specialist & Security Researcher
+                    </div>
+                    
+                    <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-white leading-tight">
+                        Securing Infrastructure Through <span class="text-transparent bg-clip-text bg-gradient-to-r from-emerald-400 to-cyan-400 drop-shadow-[0_2px_10px_rgba(16,185,129,0.3)]">Analysis & Defense</span>
+                    </h1>
+
+                    <p class="text-slate-400 text-lg max-w-2xl mx-auto lg:mx-0 leading-relaxed">
+                        Hi, I am <strong class="text-white">Saurabh Dharne</strong>. An active security practitioner and analyst specializing in deploying defensive honeypots, automating threat mitigation, and auditing networks against modern exploitation methodologies.
+                    </p>
+
+                    <div class="flex flex-wrap items-center justify-center lg:justify-start gap-4 pt-4">
+                        <a href="#projects" class="px-6 py-3 rounded-lg bg-emerald-500 text-black font-semibold hover:bg-emerald-400 transition-all shadow-[0_0_20px_rgba(16,185,129,0.4)] flex items-center gap-2">
+                            Explore Security Work <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                        </a>
+                        
+                        <!-- Premium Action Icons with Enhanced Background Contrast for LinkedIn & GitHub -->
+                        <div class="flex items-center gap-3">
+                            <a href="https://www.linkedin.com/in/saurabh-dharne-b44b97324" target="_blank" class="w-12 h-12 rounded-lg bg-slate-800 border border-emerald-500/40 text-emerald-300 hover:bg-emerald-500 hover:text-black flex items-center justify-center transition-all shadow-[0_0_15px_rgba(16,185,129,0.2)]" title="Connect on LinkedIn">
+                                <svg class="w-5 h-5 fill-currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                                    <path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/>
+                                </svg>
+                            </a>
+                            <a href="https://github.com/sourabh4518" target="_blank" class="w-12 h-12 rounded-lg bg-slate-800 border border-emerald-500/40 text-emerald-300 hover:bg-emerald-500 hover:text-black flex items-center justify-center transition-all shadow-[0_0_15px_rgba(16,185,129,0.2)]" title="View GitHub Codebases">
+                                <svg class="w-5 h-5 fill-currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                                    <path fill-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z" clip-rule="evenodd"/>
+                                </svg>
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Trust Metrics Grid -->
+                    <div class="grid grid-cols-3 gap-6 pt-8 border-t border-cyber-border max-w-md mx-auto lg:mx-0">
+                        <div>
+                            <span class="block text-2xl font-bold font-mono text-emerald-400">70+</span>
+                            <span class="text-[10px] text-slate-500 uppercase tracking-widest font-mono">MITRE Techs</span>
+                        </div>
+                        <div>
+                            <span class="block text-2xl font-bold font-mono text-cyan-400">100%</span>
+                            <span class="text-[10px] text-slate-500 uppercase tracking-widest font-mono">Hands-on Labs</span>
+                        </div>
+                        <div>
+                            <span class="block text-2xl font-bold font-mono text-emerald-400">MSc</span>
+                            <span class="text-[10px] text-slate-500 uppercase tracking-widest font-mono">Comp Science</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Profile Image Frame Column -->
+                <div class="lg:col-span-5 flex justify-center items-center relative">
+                    <!-- Tech aesthetic glowing circular backdrop -->
+                    <div class="absolute w-72 h-72 bg-emerald-500/10 rounded-full blur-[80px]"></div>
+                    
+                    <!-- Advanced Profile Frame -->
+                    <div class="relative w-72 h-72 sm:w-80 sm:h-80 rounded-2xl p-[2px] bg-gradient-to-tr from-emerald-500 via-emerald-500/30 to-cyan-500 shadow-[0_0_45px_rgba(16,185,129,0.15)] group overflow-hidden">
+                        <div class="w-full h-full bg-[#0a0f1d] rounded-2xl relative overflow-hidden flex items-center justify-center">
+                            
+                            <!-- Profile Picture (Falls back to the vector avatar automatically if not present) -->
+                            <img src="images/avatar.png" alt="Saurabh Dharne Profile" 
+                                 class="w-full h-full object-cover rounded-2xl relative z-10 transition-transform duration-500 group-hover:scale-105"
+                                 onerror="this.style.display='none'; document.getElementById('profile-svg-fallback').style.display='flex';">
+                            
+                            <!-- Premium Inline SVG Fallback Profile Avatar -->
+                            <div id="profile-svg-fallback" class="absolute inset-0 flex flex-col items-center justify-center text-emerald-400 bg-[#0f1526]/80 p-6 z-0">
+                                <div class="w-24 h-24 rounded-full border border-emerald-500/30 flex items-center justify-center bg-emerald-500/5 mb-4 shadow-[inset_0_0_15px_rgba(16,185,129,0.2)]">
+                                    <i data-lucide="user" class="w-12 h-12 text-emerald-400"></i>
+                                </div>
+                                <h3 class="font-bold text-white font-mono text-sm tracking-wide">SAURABH DHARNE</h3>
+                                <p class="text-[10px] text-slate-500 font-mono mt-1 uppercase tracking-widest">Active Security Profile</p>
+                            </div>
+
+                            <!-- Decorative sci-fi overlay indicators -->
+                            <div class="absolute bottom-3 left-3 z-20 bg-slate-950/80 backdrop-blur-md px-2.5 py-1 rounded border border-cyber-border font-mono text-[9px] text-emerald-400 flex items-center gap-1.5 shadow-lg">
+                                <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
+                                SYS_ONLINE
+                            </div>
+                            <div class="absolute top-3 right-3 z-20 bg-slate-950/80 backdrop-blur-md px-2.5 py-1 rounded border border-cyber-border font-mono text-[9px] text-slate-400 shadow-lg">
+                                ID: SD-4518
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- PROFESSIONAL SUMMARY / ABOUT -->
+    <section id="about" class="py-24 border-t border-cyber-border relative bg-cyber-bg/50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12">
+                <!-- Side Title -->
+                <div class="lg:col-span-4 space-y-4">
+                    <div class="flex items-center gap-2 text-emerald-400 font-mono text-sm tracking-wider uppercase">
+                        <span class="w-4 h-[1px] bg-emerald-500"></span> Summary
+                    </div>
+                    <h2 class="text-3xl font-extrabold text-white">Behind the Defense Layer</h2>
+                    <p class="text-slate-500 text-sm">
+                        Curious, analytical, and highly structured approach to secure digital architectures.
+                    </p>
+                </div>
+
+                <!-- Bio Body -->
+                <div class="lg:col-span-8 space-y-6 text-slate-300">
+                    <p class="text-lg leading-relaxed">
+                        I am an energetic cybersecurity enthusiast actively training across both offensive attack methodologies and robust modern defense blueprints. I emphasize dissecting real-world vulnerabilities, evaluating system compromises, and understanding log architectures.
+                    </p>
+                    <p class="leading-relaxed">
+                        Equipped with an academic background featuring a <strong class="text-emerald-400 font-semibold">BSc in Computer Science</strong> and currently pursuing an <strong class="text-emerald-400 font-semibold">MSc in Computer Science</strong> (Appearing July 2025), I blend security automation logic (Python) with industrial testing frameworks. I seek an entry-level security role where I can safeguard infrastructures, analyze telemetry logs, and build defenses against emerging digital hazards.
+                    </p>
+
+                    <!-- Focus Cards -->
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-6">
+                        <div class="p-5 rounded-xl bg-slate-900/60 border border-cyber-border flex items-start gap-4">
+                            <div class="p-2.5 rounded bg-emerald-500/10 text-emerald-400">
+                                <svg class="w-5 h-5 text-emerald-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"></path>
+                                </svg>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-white">Offensive Mindset</h4>
+                                <p class="text-xs text-slate-400 mt-1">Exploitation paths, vulnerability scanning, OWASP evaluation, and network audits.</p>
+                            </div>
+                        </div>
+                        <div class="p-5 rounded-xl bg-slate-900/60 border border-cyber-border flex items-start gap-4">
+                            <div class="p-2.5 rounded bg-cyan-500/10 text-cyan-400">
+                                <svg class="w-5 h-5 text-cyan-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"></path>
+                                </svg>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-white">Defensive Blueprint</h4>
+                                <p class="text-xs text-slate-400 mt-1">Honeypot configurations, log telemetry systems, threat tracking, and active response.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- TECHNICAL SKILLS -->
+    <section id="skills" class="py-24 border-t border-cyber-border bg-[#050810] relative">
+        <div class="absolute inset-0 bg-[radial-gradient(circle_at_bottom_left,rgba(16,185,129,0.02),transparent)] pointer-events-none"></div>
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            
+            <div class="text-center max-w-3xl mx-auto mb-16 space-y-4">
+                <div class="inline-flex items-center gap-2 text-emerald-400 font-mono text-sm tracking-wider uppercase justify-center">
+                    <span class="w-4 h-[1px] bg-emerald-500"></span> Security Stack
+                </div>
+                <h2 class="text-3xl sm:text-4xl font-extrabold text-white">Technical Skill Matrix</h2>
+                <p class="text-slate-400 text-sm">
+                    A comprehensive suite of system fundamentals, security concepts, and industrial toolkits.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- Group 1: Core Competencies -->
+                <div class="p-6 rounded-2xl bg-[#0d1221] border border-cyber-border hover:border-emerald-500/30 transition-all duration-300 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-6">
+                            <h3 class="text-lg font-bold text-white flex items-center gap-2">
+                                <i data-lucide="network" class="w-5 h-5 text-emerald-400"></i> Core Competencies
+                            </h3>
+                            <span class="text-[9px] font-mono text-emerald-500 px-2 py-0.5 rounded border border-emerald-500/20 bg-emerald-500/5">SYS_CORE</span>
+                        </div>
+                        <ul class="space-y-3 font-mono text-xs text-slate-300">
+                            <li class="p-2 rounded bg-cyber-bg border border-cyber-border flex justify-between">
+                                <span>Network Security</span>
+                                <span class="text-emerald-400">TCP/IP, DNS</span>
+                            </li>
+                            <li class="p-2 rounded bg-cyber-bg border border-cyber-border flex justify-between">
+                                <span>Administration</span>
+                                <span class="text-emerald-400">Linux / Windows</span>
+                            </li>
+                            <li class="p-2 rounded bg-cyber-bg border border-cyber-border flex justify-between">
+                                <span>Reference Models</span>
+                                <span class="text-emerald-400">OSI Stack</span>
+                            </li>
+                            <li class="p-2 rounded bg-cyber-bg border border-cyber-border flex justify-between">
+                                <span>Core Architecture</span>
+                                <span class="text-emerald-400">Protocols</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Group 2: Tools -->
+                <div class="p-6 rounded-2xl bg-[#0d1221] border border-cyber-border hover:border-cyan-500/30 transition-all duration-300 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-6">
+                            <h3 class="text-lg font-bold text-white flex items-center gap-2">
+                                <i data-lucide="wrench" class="w-5 h-5 text-cyan-400"></i> Penetration Tools
+                            </h3>
+                            <span class="text-[9px] font-mono text-cyan-500 px-2 py-0.5 rounded border border-cyan-500/20 bg-cyan-500/5">TOOLKIT</span>
+                        </div>
+                        <div class="grid grid-cols-2 gap-3">
+                            <div class="p-3 rounded-lg bg-cyber-bg border border-cyber-border text-center hover:border-cyan-500/40 transition-colors">
+                                <i data-lucide="target" class="w-4 h-4 mx-auto mb-1 text-cyan-400"></i>
+                                <span class="text-[11px] font-mono block text-slate-300">Nmap</span>
+                            </div>
+                            <div class="p-3 rounded-lg bg-cyber-bg border border-cyber-border text-center hover:border-cyan-500/40 transition-colors">
+                                <i data-lucide="activity" class="w-4 h-4 mx-auto mb-1 text-cyan-400"></i>
+                                <span class="text-[11px] font-mono block text-slate-300">Wireshark</span>
+                            </div>
+                            <div class="p-3 rounded-lg bg-cyber-bg border border-cyber-border text-center hover:border-cyan-500/40 transition-colors">
+                                <i data-lucide="package" class="w-4 h-4 mx-auto mb-1 text-cyan-400"></i>
+                                <span class="text-[11px] font-mono block text-slate-300">Burp Suite</span>
+                            </div>
+                            <div class="p-3 rounded-lg bg-cyber-bg border border-cyber-border text-center hover:border-cyan-500/40 transition-colors">
+                                <i data-lucide="terminal" class="w-4 h-4 mx-auto mb-1 text-cyan-400"></i>
+                                <span class="text-[11px] font-mono block text-slate-300">Metasploit</span>
+                            </div>
+                        </div>
+                        <div class="p-2 mt-3 rounded bg-cyber-bg border border-cyber-border text-center font-mono text-[10px] text-slate-400">
+                            Snort & Gobuster Active Stack
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Group 3: Concepts -->
+                <div class="p-6 rounded-2xl bg-[#0d1221] border border-cyber-border hover:border-emerald-500/30 transition-all duration-300 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-6">
+                            <h3 class="text-lg font-bold text-white flex items-center gap-2">
+                                <i data-lucide="brain" class="w-5 h-5 text-emerald-400"></i> Security Concepts
+                            </h3>
+                            <span class="text-[9px] font-mono text-emerald-500 px-2 py-0.5 rounded border border-emerald-500/20 bg-emerald-500/5">CONCEPTS</span>
+                        </div>
+                        <div class="space-y-3">
+                            <div>
+                                <div class="flex justify-between text-[11px] font-mono mb-1 text-slate-400">
+                                    <span>OWASP Top 10</span>
+                                    <span>Skilled</span>
+                                </div>
+                                <div class="w-full bg-cyber-bg h-1.5 rounded-full overflow-hidden">
+                                    <div class="bg-emerald-500 h-full w-[85%]"></div>
+                                </div>
+                            </div>
+                            <div>
+                                <div class="flex justify-between text-[11px] font-mono mb-1 text-slate-400">
+                                    <span>SIEM & Logs analysis</span>
+                                    <span>Fluent</span>
+                                </div>
+                                <div class="w-full bg-cyber-bg h-1.5 rounded-full overflow-hidden">
+                                    <div class="bg-emerald-500 h-full w-[80%]"></div>
+                                </div>
+                            </div>
+                            <div>
+                                <div class="flex justify-between text-[11px] font-mono mb-1 text-slate-400">
+                                    <span>Cloud Infrastructure Basics</span>
+                                    <span>Up-skilling</span>
+                                </div>
+                                <div class="w-full bg-cyber-bg h-1.5 rounded-full overflow-hidden">
+                                    <div class="bg-cyan-500 h-full w-[70%]"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+        </div>
+    </section>
+
+    <!-- PROJECTS SECTION -->
+    <section id="projects" class="py-24 border-t border-cyber-border relative bg-cyber-bg">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            
+            <div class="text-center max-w-3xl mx-auto mb-16 space-y-4">
+                <div class="inline-flex items-center gap-2 text-emerald-400 font-mono text-sm tracking-wider uppercase justify-center">
+                    <span class="w-4 h-[1px] bg-emerald-500"></span> Main Security Project
+                </div>
+                <h2 class="text-3xl sm:text-4xl font-extrabold text-white">Featured Project</h2>
+                <p class="text-slate-400 text-sm">
+                    A comprehensive defensive architecture engineered directly to trace and neutralize unauthorized entry protocols.
+                </p>
+            </div>
+
+            <!-- HoneyShield Premium Project Card -->
+            <div class="max-w-4xl mx-auto bg-[#0d1221] border border-cyber-border rounded-3xl overflow-hidden shadow-2xl relative group hover:border-emerald-500/30 transition-all duration-300">
+                <div class="p-8 sm:p-10 space-y-6">
+                    <!-- Tech badges -->
+                    <div class="flex flex-wrap gap-2 items-center">
+                        <span class="px-2.5 py-1 text-xs font-mono font-bold bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 rounded-lg">Python</span>
+                        <span class="px-2.5 py-1 text-xs font-mono font-bold bg-cyan-500/10 border border-cyan-500/20 text-cyan-400 rounded-lg">Docker</span>
+                        <span class="px-2.5 py-1 text-xs font-mono font-bold bg-purple-500/10 border border-purple-500/20 text-purple-400 rounded-lg">Flask</span>
+                        <span class="px-2.5 py-1 text-xs font-mono font-bold bg-amber-500/10 border border-amber-500/20 text-amber-400 rounded-lg">MITRE ATT&CK Mapping</span>
+                    </div>
+
+                    <div class="space-y-2">
+                        <h3 class="text-3xl font-extrabold text-white tracking-tight">HoneyShield</h3>
+                        <p class="text-xs font-mono tracking-wider text-emerald-400 uppercase">Intelligent Containerized SSH Honeypot</p>
+                    </div>
+
+                    <p class="text-slate-300 text-sm sm:text-base leading-relaxed">
+                        An intelligent, containerized SSH honeypot architecture developed to intercept, log, and classify unauthorized system commands in a sandbox wrapper. HoneyShield acts as a decoy server to dynamically evaluate brute-forced credentials and malicious sessions in real-time.
+                    </p>
+
+                    <!-- Key achievements & specifications checklist -->
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4 pt-4 border-t border-cyber-border">
+                        <div class="flex items-start gap-3 text-slate-400 text-sm">
+                            <i data-lucide="shield-check" class="w-5 h-5 text-emerald-400 shrink-0 mt-0.5"></i>
+                            <span>Engineered Python listener & isolated Docker sandbox spaces to safely secure live credential entries.</span>
+                        </div>
+                        <div class="flex items-start gap-3 text-slate-400 text-sm">
+                            <i data-lucide="git-merge" class="w-5 h-5 text-emerald-400 shrink-0 mt-0.5"></i>
+                            <span>Correlated attack behaviors dynamically against <strong class="text-white font-semibold">70+ MITRE ATT&CK</strong> techniques.</span>
+                        </div>
+                        <div class="flex items-start gap-3 text-slate-400 text-sm md:col-span-2">
+                            <i data-lucide="layout" class="w-5 h-5 text-emerald-400 shrink-0 mt-0.5"></i>
+                            <span>Engineered custom Flask SOC dashboard featuring geographical tracking, timelines, and alert visualization systems.</span>
+                        </div>
+                    </div>
+
+                    <!-- CTA Action link -->
+                    <div class="pt-6 flex items-center justify-between">
+                        <a href="https://github.com/sourabh4518" target="_blank" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-emerald-500 text-black font-mono font-bold text-xs hover:bg-emerald-400 transition-colors shadow-lg">
+                            <svg class="w-4 h-4 fill-currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                                <path fill-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z" clip-rule="evenodd"/>
+                            </svg> View Source Repository
+                        </a>
+                        <span class="text-xs font-mono text-slate-500">Status: Complete / Verified</span>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- EDUCATION & ACHIEVEMENTS SECTION -->
+    <section id="education-achievements" class="py-24 border-t border-cyber-border bg-[#050810] relative">
+        <div class="absolute inset-0 bg-[radial-gradient(circle_at_top_right,rgba(6,182,212,0.01),transparent)] pointer-events-none"></div>
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            
+            <div class="text-center max-w-3xl mx-auto mb-16 space-y-4">
+                <div class="inline-flex items-center gap-2 text-emerald-400 font-mono text-sm tracking-wider uppercase justify-center">
+                    <span class="w-4 h-[1px] bg-emerald-500"></span> Academic & Achievements Matrix
+                </div>
+                <h2 class="text-3xl sm:text-4xl font-extrabold text-white">Education & Achievements</h2>
+                <p class="text-slate-400 text-sm">
+                    A side-by-side overview of academic programs, institutional degrees, awards, and credentials.
+                </p>
+            </div>
+
+            <!-- Two Column Layout -->
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12">
+                
+                <!-- Left Column: Education Timeline -->
+                <div class="space-y-8">
+                    <div class="flex items-center gap-3 border-b border-cyber-border pb-4">
+                        <div class="p-2 rounded bg-emerald-500/10 text-emerald-400">
+                            <i data-lucide="graduation-cap" class="w-6 h-6"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-white tracking-wide">Academic Path</h3>
+                    </div>
+
+                    <!-- MSC Timeline Item -->
+                    <div class="relative pl-6 border-l-2 border-emerald-500/30 space-y-2">
+                        <div class="absolute -left-[7px] top-1.5 w-3 h-3 rounded-full bg-emerald-500 shadow-[0_0_8px_rgba(16,185,129,0.8)]"></div>
+                        <div class="p-5 rounded-xl bg-slate-900/40 border border-cyber-border hover:border-emerald-500/20 transition-all">
+                            <span class="text-[10px] font-mono font-bold text-emerald-400 bg-emerald-500/10 px-2.5 py-0.5 rounded border border-emerald-500/20">July 2025 (Appeared)</span>
+                            <h4 class="text-lg font-bold text-white mt-2">MSc in Computer Science</h4>
+                            <p class="text-slate-400 text-sm">Modern College of Arts, Science and Commerce Ganeshkhind</p>
+                            <p class="text-slate-500 text-xs mt-0.5">Pune, Maharashtra, India</p>
+                            <p class="text-slate-400 text-xs mt-3 leading-relaxed">
+                                Advanced studies focused on system algorithms, security architectures, network communication principles, and data management frameworks.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- BSC Timeline Item -->
+                    <div class="relative pl-6 border-l-2 border-emerald-500/30 space-y-2">
+                        <div class="absolute -left-[7px] top-1.5 w-3 h-3 rounded-full bg-emerald-500/50"></div>
+                        <div class="p-5 rounded-xl bg-slate-900/40 border border-cyber-border hover:border-emerald-500/20 transition-all">
+                            <span class="text-[10px] font-mono font-bold text-emerald-400 bg-emerald-500/10 px-2.5 py-0.5 rounded border border-emerald-500/20">Sept 2022 - April 2025</span>
+                            <h4 class="text-lg font-bold text-white mt-2">BSc in Computer Science</h4>
+                            <p class="text-slate-400 text-sm">Modern College of Arts, Science and Commerce Ganeshkhind</p>
+                            <p class="text-slate-500 text-xs mt-0.5">Pune, Maharashtra, India</p>
+                            <p class="text-slate-400 text-xs mt-3 leading-relaxed">
+                                Thorough grounding in object-oriented logic, database modeling, shell scripting, Linux infrastructure layout, and TCP/IP systems.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Column: Achievements & Certifications -->
+                <div class="space-y-8">
+                    <div class="flex items-center gap-3 border-b border-cyber-border pb-4">
+                        <div class="p-2 rounded bg-cyan-500/10 text-cyan-400">
+                            <i data-lucide="award" class="w-6 h-6"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-white tracking-wide">Key Achievements & Certifications</h3>
+                    </div>
+
+                    <!-- Achievement 1: Simplilearn Certification -->
+                    <div class="relative pl-6 border-l-2 border-cyan-500/30 space-y-2">
+                        <div class="absolute -left-[7px] top-1.5 w-3 h-3 rounded-full bg-cyan-500 shadow-[0_0_8px_rgba(6,182,212,0.8)]"></div>
+                        <div class="p-5 rounded-xl bg-slate-900/40 border border-cyber-border hover:border-cyan-500/20 transition-all">
+                            <span class="text-[10px] font-mono font-bold text-cyan-400 bg-cyan-500/10 px-2.5 py-0.5 rounded border border-cyan-500/20">Verified Credential</span>
+                            <h4 class="text-lg font-bold text-white mt-2">Cybersecurity Fundamentals</h4>
+                            <p class="text-xs text-slate-400 font-mono">Issued by: Simplilearn</p>
+                            <p class="text-slate-400 text-xs leading-relaxed mt-2">
+                                Deepened practical expertise in corporate edge protection, protocol defense configurations, perimeter audits, and risk controls.
+                            </p>
+                            <div class="pt-3">
+                                <a href="./certificates/simplilearn-cybersecurity.pdf" download class="inline-flex items-center gap-1.5 text-xs text-emerald-400 font-mono hover:text-emerald-300 transition-colors">
+                                    <i data-lucide="file-text" class="w-4 h-4"></i> Download Certificate
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Achievement 2: Microsoft Office Advanced -->
+                    <div class="relative pl-6 border-l-2 border-cyan-500/30 space-y-2">
+                        <div class="absolute -left-[7px] top-1.5 w-3 h-3 rounded-full bg-cyan-500/50"></div>
+                        <div class="p-5 rounded-xl bg-slate-900/40 border border-cyber-border hover:border-cyan-500/20 transition-all">
+                            <span class="text-[10px] font-mono font-bold text-cyan-400 bg-cyan-500/10 px-2.5 py-0.5 rounded border border-cyan-500/20">Professional Credential</span>
+                            <h4 class="text-lg font-bold text-white mt-2">Microsoft Office Advanced</h4>
+                            <p class="text-xs text-slate-400 font-mono">Core Productivity & Automation</p>
+                            <p class="text-slate-400 text-xs leading-relaxed mt-2">
+                                Advanced operations covering automated spreadsheets, macro-scripting concepts, data sorting hierarchies, and professional documentation standards.
+                            </p>
+                            <div class="pt-3">
+                                <a href="./certificates/microsoft-office-advanced.pdf" download class="inline-flex items-center gap-1.5 text-xs text-emerald-400 font-mono hover:text-emerald-300 transition-colors">
+                                    <i data-lucide="file-text" class="w-4 h-4"></i> Download Certificate
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Achievement 3: Avishkar Research Winner -->
+                    <div class="relative pl-6 border-l-2 border-cyan-500/30 space-y-2">
+                        <div class="absolute -left-[7px] top-1.5 w-3 h-3 rounded-full bg-cyan-500/50"></div>
+                        <div class="p-5 rounded-xl bg-slate-900/40 border border-cyber-border hover:border-cyan-500/20 transition-all">
+                            <span class="text-[10px] font-mono font-bold text-cyan-400 bg-cyan-500/10 px-2.5 py-0.5 rounded border border-cyan-500/20">2025 National Research Event</span>
+                            <h4 class="text-lg font-bold text-white mt-2">Avishkar Research Project Competition</h4>
+                            <p class="text-sm text-cyan-400 font-semibold font-mono">3rd Runner Up Award</p>
+                            <p class="text-slate-400 text-xs leading-relaxed mt-2">
+                                Won 3rd Runner Up position in the competitive Avishkar Research Convention. Selected to represent research developments at the University Level.
+                            </p>
+                            <div class="pt-3">
+                                <a href="./certificates/avishkar-certificate.pdf" download class="inline-flex items-center gap-1.5 text-xs text-emerald-400 font-mono hover:text-emerald-300 transition-colors">
+                                    <i data-lucide="file-text" class="w-4 h-4"></i> Download Certificate
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+        </div>
+    </section>
+
+    <!-- CONTACT SECTION -->
+    <section id="contact" class="py-24 border-t border-cyber-border bg-cyber-bg relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="max-w-3xl mx-auto text-center space-y-6">
+                
+                <div class="inline-flex items-center gap-2 text-emerald-400 font-mono text-sm tracking-wider uppercase">
+                    <span class="w-4 h-[1px] bg-emerald-500"></span> Communication Channels
+                </div>
+                
+                <h2 class="text-3xl sm:text-4xl font-extrabold text-white">Establish Secure Handshake</h2>
+                
+                <p class="text-slate-400 text-sm leading-relaxed max-w-xl mx-auto">
+                    Looking to recruit a junior security analyst, defensive security specialist, or systems auditor? Reach out directly through the verified gateways below.
+                </p>
+
+                <!-- Secure Channels Grid Layout with Lighter Backgrounds & Brighter SVG Logos -->
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-6 pt-10">
+                    
+                    <!-- Gateway 1: Email -->
+                    <a href="mailto:sourabhdharne77@gmail.com" class="p-6 rounded-2xl bg-[#0d1221] border border-cyber-border hover:border-emerald-500/30 hover:scale-[1.02] transition-all duration-300 flex flex-col items-center text-center space-y-4 shadow-lg group">
+                        <div class="p-4 rounded-xl bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 group-hover:bg-emerald-500/35 transition-all">
+                            <i data-lucide="mail" class="w-6 h-6"></i>
+                        </div>
+                        <div>
+                            <span class="text-[9px] font-mono text-slate-500 uppercase tracking-widest">SMTP Target</span>
+                            <h3 class="font-bold text-white text-sm mt-1">Email Node</h3>
+                            <p class="text-xs text-slate-400 mt-2 break-all">sourabhdharne77@gmail.com</p>
+                        </div>
+                    </a>
+
+                    <!-- Gateway 2: LinkedIn -->
+                    <a href="https://www.linkedin.com/in/saurabh-dharne-b44b97324" target="_blank" class="p-6 rounded-2xl bg-[#0d1221] border border-cyber-border hover:border-emerald-500/30 hover:scale-[1.02] transition-all duration-300 flex flex-col items-center text-center space-y-4 shadow-lg group">
+                        <div class="p-4 rounded-xl bg-cyan-500/20 text-cyan-300 border border-cyan-500/30 group-hover:bg-cyan-500/35 transition-all font-sans">
+                            <!-- Inline LinkedIn SVG (Large) -->
+                            <svg class="w-6 h-6 fill-currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/>
+                            </svg>
+                        </div>
+                        <div>
+                            <span class="text-[9px] font-mono text-slate-500 uppercase tracking-widest">Connect Node</span>
+                            <h3 class="font-bold text-white text-sm mt-1">LinkedIn Profile</h3>
+                            <p class="text-xs text-slate-400 mt-2">saurabh-dharne-b44b97324</p>
+                        </div>
+                    </a>
+
+                    <!-- Gateway 3: GitHub -->
+                    <a href="https://github.com/sourabh4518" target="_blank" class="p-6 rounded-2xl bg-[#0d1221] border border-cyber-border hover:border-emerald-500/30 hover:scale-[1.02] transition-all duration-300 flex flex-col items-center text-center space-y-4 shadow-lg group">
+                        <div class="p-4 rounded-xl bg-purple-500/20 text-purple-300 border border-purple-500/30 group-hover:bg-purple-500/35 transition-all font-sans">
+                            <!-- Inline GitHub SVG (Large) -->
+                            <svg class="w-6 h-6 fill-currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                                <path fill-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z" clip-rule="evenodd"/>
+                            </svg>
+                        </div>
+                        <div>
+                            <span class="text-[9px] font-mono text-slate-500 uppercase tracking-widest">Repository Node</span>
+                            <h3 class="font-bold text-white text-sm mt-1">GitHub Space</h3>
+                            <p class="text-xs text-slate-400 mt-2">sourabh4518</p>
+                        </div>
+                    </a>
+
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="border-t border-cyber-border bg-[#050810] py-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row items-center justify-between gap-6">
+            <div class="flex items-center space-x-3">
+                <div class="w-8 h-8 rounded-lg bg-emerald-500/20 border border-emerald-500/40 flex items-center justify-center text-emerald-300">
+                    <svg class="w-4 h-4 text-emerald-300" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"></path>
+                    </svg>
+                </div>
+                <span class="font-mono text-sm tracking-wider text-slate-400 uppercase">Saurabh Dharne</span>
+            </div>
+
+            <p class="text-xs text-slate-600 font-mono text-center md:text-right">
+                © 2026 Saurabh Dharne. All systems audited. Mapped to security protocols.
+            </p>
+
+            <div class="flex items-center space-x-4">
+                <a href="https://www.linkedin.com/in/saurabh-dharne-b44b97324" target="_blank" class="w-8 h-8 rounded border border-cyber-border hover:border-emerald-500/50 flex items-center justify-center text-slate-400 hover:text-emerald-400 transition-colors" aria-label="LinkedIn">
+                    <svg class="w-4 h-4 fill-currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/>
+                    </svg>
+                </a>
+                <a href="https://github.com/sourabh4518" target="_blank" class="w-8 h-8 rounded border border-cyber-border hover:border-emerald-500/50 flex items-center justify-center text-slate-400 hover:text-emerald-400 transition-colors" aria-label="GitHub">
+                    <svg class="w-4 h-4 fill-currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                        <path fill-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z" clip-rule="evenodd"/>
+                    </svg>
+                </a>
+                <a href="mailto:sourabhdharne77@gmail.com" class="w-8 h-8 rounded border border-cyber-border hover:border-emerald-500/50 flex items-center justify-center text-slate-400 hover:text-emerald-400 transition-colors" aria-label="Email">
+                    <i data-lucide="mail" class="w-4 h-4"></i>
+                </a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JAVASCRIPT HANDLERS -->
+    <script>
+        // Init Lucide Icons
+        lucide.createIcons();
+
+        // Mobile Menu Toggle
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const menuIcon = document.getElementById('menu-icon');
+
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+            const isHidden = mobileMenu.classList.contains('hidden');
+            if (isHidden) {
+                menuIcon.setAttribute('data-lucide', 'menu');
+            } else {
+                menuIcon.setAttribute('data-lucide', 'x');
+            }
+            lucide.createIcons();
+        });
+
+        // Close menu on hash navigation link click
+        document.querySelectorAll('#mobile-menu a').forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+                menuIcon.setAttribute('data-lucide', 'menu');
+                lucide.createIcons();
+            });
+        });
+    </script>
+</body>
+</html>
